@@ -188,6 +188,16 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
+          <h2>SMS Messaging</h2>
+          <p>
+            You agree to receive information messages (appointment reminders, account
+            notifications, etc.) from QAZO LLC. Message frequency varies. Message and data rates
+            may apply. For help, reply HELP or email us at naqi.shah@nhdigitalservices.com. You can
+            opt out at any time by replying STOP.
+          </p>
+        </section>
+
+        <section>
           <h2>Contact</h2>
           <p>
             Questions about these Terms? Email{' '}

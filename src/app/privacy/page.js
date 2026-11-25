@@ -114,6 +114,15 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
+          <h2>SMS Messaging Privacy</h2>
+          <p>
+            Mobile opt-in information, including phone numbers and SMS consent, will not be shared
+            with third parties for marketing purposes. We use it only to send the messages you
+            asked for.
+          </p>
+        </section>
+
+        <section>
           <h2>Contact</h2>
           <p>
             Questions about privacy? Email <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
