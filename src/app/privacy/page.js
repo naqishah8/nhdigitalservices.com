@@ -116,9 +116,13 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2>SMS Messaging Privacy</h2>
           <p>
-            Mobile opt-in information, including phone numbers and SMS consent, will not be shared
-            with third parties for marketing purposes. We use it only to send the messages you
-            asked for.
+            No mobile information will be shared with third parties/affiliates for marketing or
+            promotional purposes. All other categories exclude text messaging originator opt-in
+            data and consent; this information will not be shared with any third parties. Mobile
+            opt-in information, including phone numbers and SMS consent, is used by QAZO LLC
+            only to send the messages you asked for. Message frequency varies and message and
+            data rates may apply. You can opt out at any time by replying STOP, or reply HELP or
+            email <a href="mailto:naqi.shah@nhdigitalservices.com">naqi.shah@nhdigitalservices.com</a> for help.
           </p>
         </section>
 

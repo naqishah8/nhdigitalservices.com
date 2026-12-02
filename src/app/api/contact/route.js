@@ -17,6 +17,7 @@ const CONTACT_FROM = process.env.CONTACT_FROM || 'info@nhdigitalservices.com';
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB is plenty for a contact form
 const MAX_NAME = 120;
 const MAX_EMAIL = 254; // RFC 5321
+const MAX_PHONE = 32;
 const MAX_SERVICE = 80;
 const MAX_MESSAGE = 5000;
 
@@ -60,7 +61,7 @@ export async function POST(req) {
       return Response.json({ error: 'Invalid JSON' }, { status: 400 });
     }
 
-    const { name, email, service, message, website } = body || {};
+    const { name, email, phone, service, message, smsConsent, website } = body || {};
 
     // Honeypot — bots fill every field, so presence means drop silently.
     if (website) return Response.json({ ok: true });
@@ -71,6 +72,7 @@ export async function POST(req) {
     if (
       name.length > MAX_NAME ||
       email.length > MAX_EMAIL ||
+      (phone && phone.length > MAX_PHONE) ||
       (service && service.length > MAX_SERVICE) ||
       message.length > MAX_MESSAGE
     ) {
@@ -80,7 +82,11 @@ export async function POST(req) {
       return Response.json({ error: 'Invalid email' }, { status: 400 });
     }
     // Reject control chars / newlines sneaking into short fields (header injection).
-    if (/[\r\n\t\x00-\x1f]/.test(name) || /[\r\n\t\x00-\x1f]/.test(email)) {
+    if (
+      /[\r\n\t\x00-\x1f]/.test(name) ||
+      /[\r\n\t\x00-\x1f]/.test(email) ||
+      (phone && /[\r\n\t\x00-\x1f]/.test(phone))
+    ) {
       return Response.json({ error: 'Invalid characters' }, { status: 400 });
     }
 
@@ -94,9 +100,11 @@ export async function POST(req) {
 
     const subject = `New inquiry: ${service || 'General'} from ${name}`;
     const text = [
-      `Name:    ${name}`,
-      `Email:   ${email}`,
-      `Service: ${service || 'Not specified'}`,
+      `Name:        ${name}`,
+      `Email:       ${email}`,
+      `Phone:       ${phone || 'Not provided'}`,
+      `SMS Consent: ${smsConsent ? 'Yes' : 'No'}`,
+      `Service:     ${service || 'Not specified'}`,
       '',
       'Message:',
       message,
@@ -106,6 +114,8 @@ export async function POST(req) {
       <table cellpadding="0" cellspacing="0" border="0" style="font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-size:14px; line-height:1.6; color:#1f2937;">
         <tr><td style="padding-bottom:12px;"><strong>Name:</strong> ${escapeHtml(name)}</td></tr>
         <tr><td style="padding-bottom:12px;"><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
+        <tr><td style="padding-bottom:12px;"><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</td></tr>
+        <tr><td style="padding-bottom:12px;"><strong>SMS Consent:</strong> ${smsConsent ? 'Yes' : 'No'}</td></tr>
         <tr><td style="padding-bottom:12px;"><strong>Service:</strong> ${escapeHtml(service || 'Not specified')}</td></tr>
         <tr><td style="padding-top:8px; border-top:1px solid #e5e7eb;"><strong>Message</strong></td></tr>
         <tr><td style="padding-top:8px; white-space:pre-wrap;">${escapeHtml(message)}</td></tr>

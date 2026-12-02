@@ -1,5 +1,6 @@
 'use client';
 import { useState, useRef, useMemo, useEffect } from 'react';
+import Link from 'next/link';
 import { Send, CheckCircle, Loader2, Shield } from 'lucide-react';
 import HeadingAnchor from './HeadingAnchor';
 
@@ -15,8 +16,10 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     service: 'Web Development',
     message: '',
+    smsConsent: false,
     captcha: '',
     // Honeypot field — real users never see or touch this; most spam bots
     // blindly fill every field they find, so a non-empty value is our
@@ -70,8 +73,8 @@ export default function Contact() {
   };
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = e.target;
+    setFormData(prev => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: undefined }));
     }
@@ -109,8 +112,10 @@ export default function Contact() {
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
+          phone: formData.phone,
           service: formData.service,
           message: formData.message,
+          smsConsent: formData.smsConsent,
           website: formData.website,
         }),
       });
@@ -125,7 +130,16 @@ export default function Contact() {
       }
 
       setStatus('sent');
-      setFormData({ name: '', email: '', service: 'Web Development', message: '', captcha: '', website: '' });
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        service: 'Web Development',
+        message: '',
+        smsConsent: false,
+        captcha: '',
+        website: '',
+      });
       setChallenge(makeChallenge());
     } catch (err) {
       setStatus('error');
@@ -205,6 +219,17 @@ export default function Contact() {
                   {errors.email && <span className="error">{errors.email}</span>}
                 </div>
                 <div className="form-group">
+                  <label htmlFor="phone">Phone Number (Optional)</label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    placeholder="+1 (555) 123-4567"
+                    value={formData.phone}
+                    onChange={handleChange}
+                  />
+                </div>
+                <div className="form-group">
                   <label htmlFor="service">Project Interest</label>
                   <div className="select-wrap">
                     <select
@@ -271,6 +296,28 @@ export default function Contact() {
                     className={errors.captcha ? 'input-error' : ''}
                   />
                   {errors.captcha && <span className="error">{errors.captcha}</span>}
+                </div>
+
+                {/* Temporary 10DLC SMS opt-in disclosure */}
+                <div className="form-group sms-consent-group">
+                  <label htmlFor="smsConsent" className="checkbox-label">
+                    <input
+                      id="smsConsent"
+                      name="smsConsent"
+                      type="checkbox"
+                      checked={formData.smsConsent}
+                      onChange={handleChange}
+                    />
+                    <span>
+                      I agree to receive informational SMS messages (appointment reminders, account
+                      notifications, etc.) from QAZO LLC. Message frequency varies. Message and data
+                      rates may apply. For help, reply HELP or email{' '}
+                      <a href="mailto:naqi.shah@nhdigitalservices.com">naqi.shah@nhdigitalservices.com</a>.
+                      You can opt out at any time by replying STOP. View our{' '}
+                      <Link href="/privacy">Privacy Policy</Link> and{' '}
+                      <Link href="/terms">Terms of Service</Link>.
+                    </span>
+                  </label>
                 </div>
 
                 <button type="submit" className="btn-primary w-full" disabled={status === 'sending'}>
@@ -451,6 +498,36 @@ export default function Contact() {
           align-items: center;
           gap: 6px;
           color: #a855f7;
+        }
+
+        .sms-consent-group {
+          margin-top: 2px;
+        }
+
+        .checkbox-label {
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+          font-size: 0.78rem;
+          font-weight: 400;
+          line-height: 1.45;
+          color: #94a3b8;
+          cursor: pointer;
+        }
+
+        .checkbox-label input[type='checkbox'] {
+          width: 16px;
+          height: 16px;
+          min-width: 16px;
+          margin-top: 2px;
+          padding: 0;
+          accent-color: #a855f7;
+          cursor: pointer;
+        }
+
+        .checkbox-label a {
+          color: #c084fc;
+          text-decoration: underline;
         }
 
         .success-msg {
