@@ -22,6 +22,8 @@ export default function PrivacyPolicyPage() {
           <p>
             This website is operated by <strong>{COMPANY.legalName}</strong> (&ldquo;{COMPANY.shortName}&rdquo;,
             &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), reachable at <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
+            SMS communications and related messaging services on this site are operated by{' '}
+            <strong>QAZO LLC</strong> in affiliation with {COMPANY.legalName}.
             This policy explains what data we collect, why, and what you can do about it.
           </p>
         </section>

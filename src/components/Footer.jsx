@@ -52,7 +52,7 @@ export default function Footer() {
         </div>
         
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved. SMS communications operated by QAZO LLC.</p>
           <div className="social-links">
             <a
               href={COMPANY.social.linkedin}

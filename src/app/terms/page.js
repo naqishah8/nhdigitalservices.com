@@ -24,6 +24,8 @@ export default function TermsOfServicePage() {
             <strong>{COMPANY.brand}</strong> website, AI assistant (&ldquo;Nova&rdquo;), and any
             related services operated by <strong>{COMPANY.legalName}</strong>{' '}
             (&ldquo;{COMPANY.shortName}&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;).
+            SMS communications and related messaging services on this site are operated by{' '}
+            <strong>QAZO LLC</strong> in affiliation with {COMPANY.legalName}.
             By using this website you agree to these Terms. If you don&rsquo;t agree, please don&rsquo;t
             use the site.
           </p>
