@@ -22,8 +22,6 @@ export default function PrivacyPolicyPage() {
           <p>
             This website is operated by <strong>{COMPANY.legalName}</strong> (&ldquo;{COMPANY.shortName}&rdquo;,
             &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), reachable at <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
-            SMS communications and related messaging services on this site are operated by{' '}
-            <strong>QAZO LLC</strong> in affiliation with {COMPANY.legalName}.
             This policy explains what data we collect, why, and what you can do about it.
           </p>
         </section>
@@ -112,19 +110,6 @@ export default function PrivacyPolicyPage() {
           <p>
             We may update this policy occasionally. Material changes will be posted on this page and the
             &ldquo;Last updated&rdquo; date at the top will change.
-          </p>
-        </section>
-
-        <section>
-          <h2>SMS Messaging Privacy</h2>
-          <p>
-            No mobile information will be shared with third parties/affiliates for marketing or
-            promotional purposes. All other categories exclude text messaging originator opt-in
-            data and consent; this information will not be shared with any third parties. Mobile
-            opt-in information, including phone numbers and SMS consent, is used by QAZO LLC
-            only to send the messages you asked for. Message frequency varies and message and
-            data rates may apply. You can opt out at any time by replying STOP, or reply HELP or
-            email <a href="mailto:naqi.shah@nhdigitalservices.com">naqi.shah@nhdigitalservices.com</a> for help.
           </p>
         </section>
 

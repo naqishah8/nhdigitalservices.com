@@ -39,9 +39,8 @@ export default function About() {
           <span className="badge">About us</span>
           <HeadingAnchor as="h2" id="why-nh-international">A small studio that <span className="highlight">ships real results</span></HeadingAnchor>
           <p className="lede">
-            NH Digital Services (operated in affiliation with QAZO LLC and NH International LLC) is
-            a tight crew of designers and engineers who treat your project like our own. We build
-            websites, apps, and growth systems, and we stick around after launch.
+            NH Digital Services is a tight crew of designers and engineers who treat your project like
+            our own. We build websites, apps, and growth systems, and we stick around after launch.
           </p>
         </motion.div>
 

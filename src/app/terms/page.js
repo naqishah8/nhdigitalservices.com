@@ -24,8 +24,6 @@ export default function TermsOfServicePage() {
             <strong>{COMPANY.brand}</strong> website, AI assistant (&ldquo;Nova&rdquo;), and any
             related services operated by <strong>{COMPANY.legalName}</strong>{' '}
             (&ldquo;{COMPANY.shortName}&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;).
-            SMS communications and related messaging services on this site are operated by{' '}
-            <strong>QAZO LLC</strong> in affiliation with {COMPANY.legalName}.
             By using this website you agree to these Terms. If you don&rsquo;t agree, please don&rsquo;t
             use the site.
           </p>
@@ -186,16 +184,6 @@ export default function TermsOfServicePage() {
             We may update these Terms from time to time. Material changes will be posted on
             this page and the &ldquo;Last updated&rdquo; date at the top will change. Continued use of
             the site after changes take effect means you accept the revised Terms.
-          </p>
-        </section>
-
-        <section>
-          <h2>SMS Messaging</h2>
-          <p>
-            You agree to receive information messages (appointment reminders, account
-            notifications, etc.) from QAZO LLC. Message frequency varies. Message and data rates
-            may apply. For help, reply HELP or email us at naqi.shah@nhdigitalservices.com. You can
-            opt out at any time by replying STOP.
           </p>
         </section>
 
